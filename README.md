@@ -165,6 +165,6 @@ erDiagram
 
 ## Project Schedule & Milestones
 - [x] **Week 1 (8 Dec 2026):** GitHub repository setup, UN SDG linkage, Literature review, Legal/Ethical analysis, Mini-world & Requirements – I.
-- [ ] **Week 2 (15 Dec 2026):** Requirements – II, Actors/Stakeholders, ER Diagram (5+ entities), and 3 UML Diagrams (Class, Use-Case, Sequence).
+- [x] **Week 2 (15 Dec 2026):** Requirements – II, Actors/Stakeholders, ER Diagram (5+ entities), and 3 UML Diagrams (Class, Use-Case, Sequence).
 - [ ] **Week 3 (22 Dec 2026):** PostgreSQL/PostGIS database realization (200+ rows/table) and 5+ spatial SQL queries.
 - [ ] **Week 4 (27 Dec 2026):** Final Report submission (max 10 pages) on HADI.
