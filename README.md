@@ -1,7 +1,4 @@
-# GMT352-Sustainable-Transit-Accessibility
-
-GMT 352 – Geographical Information Systems: Final Project
-
+# GMT 352 – Geographical Information Systems: Final Project
 **Student Name:** Enes Çarbuğa  
 **Student ID:** 2230674016  
 **Department:** Geomatics Engineering, Hacettepe University  
@@ -115,7 +112,7 @@ erDiagram
         int total_population
         float vulnerable_pop_ratio
         float area_sqkm
-        geometry geom "Polygon (EPSG:5254)"
+        geometry geom
     }
 
     LAND_USE_ZONE {
@@ -124,18 +121,18 @@ erDiagram
         string corine_code
         string land_use_class
         float residential_density
-        geometry geom "Polygon (EPSG:5254)"
+        geometry geom
     }
 
     TRANSIT_STATION {
         int station_id PK
         int neighborhood_id FK
         string station_name
-        string mode_type "Metro, Tram, CommuterRail, Bus"
-        int buffer_radius_m "1000 or 500"
+        string mode_type
+        int buffer_radius_m
         boolean has_elevator
         boolean has_ramp
-        geometry geom "Point (EPSG:5254)"
+        geometry geom
     }
 
     TRANSIT_LINE {
@@ -160,11 +157,5 @@ erDiagram
         date assessment_date
         float sdg_11_2_1_coverage_pct
         float accessibility_index
-        string desert_status "Critical, Moderate, Optimal"
+        string desert_status
     }
-
-## Project Schedule & Milestones
-- [x] **Week 1 (8 Dec 2026):** GitHub repository setup, UN SDG linkage, Literature review, Legal/Ethical analysis, Mini-world & Requirements – I.
-- [x] **Week 2 (15 Dec 2026):** Requirements – II, Actors/Stakeholders, ER Diagram (5+ entities), and 3 UML Diagrams (Class, Use-Case, Sequence).
-- [ ] **Week 3 (22 Dec 2026):** PostgreSQL/PostGIS database realization (200+ rows/table) and 5+ spatial SQL queries.
-- [ ] **Week 4 (27 Dec 2026):** Final Report submission (max 10 pages) on HADI.
