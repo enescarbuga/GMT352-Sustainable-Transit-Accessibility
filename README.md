@@ -68,6 +68,101 @@ The mini-world encompasses the public transportation infrastructure, pedestrian 
 
 ---
 
+## 6. Stakeholders (Actors) and System Services (Week 2)
+
+The proposed geospatial database and decision-support system serves four primary stakeholder groups:
+
+| Stakeholder / Actor | Role in the System | How the System Serves Them |
+| :--- | :--- | :--- |
+| **Urban & Transportation Planners (Ankara Metropolitan Municipality)** | Primary Decision Makers | Identifies "transit deserts" using spatial buffer intersections, evaluates neighborhood-level SDG 11.2.1 scores, and prioritizes new feeder bus routes or micromobility hubs. |
+| **Public Transit Operators (EGO General Directorate)** | Operational Managers | Analyzes station-level service capacity, route overlap, and transfer connectivity between urban rail systems (metro, tram, commuter rail) and feeder buses. |
+| **Citizens & Vulnerable Commuters (Elderly, Disabled, Low-Income)** | End Beneficiaries | Benefits from barrier-free route planning queries (stations equipped with elevators, ramps, and tactile paving) and improved walking-distance accessibility. |
+| **GIS & Database Administrators** | System Maintainers | Manages spatial ETL pipelines (OpenStreetMap & CORINE ingestion), maintains topology/CRS integrity (EPSG:4326 & EPSG:5254), and optimizes PostGIS spatial indexes. |
+
+---
+
+## 7. Detailed System Requirements (Requirements – II)
+
+### 7.1. Functional Requirements
+* **FR-1 (Catchment Area Generation):** The system shall generate metric walking-distance buffers (`500 m` for bus stops, `1000 m` for urban rail stations) around transit points.
+* **FR-2 (Population & Land-Use Overlay):** The system shall intersect transit catchment polygons with residential CORINE land-use zones and neighborhood boundaries to compute served vs. unserved population ratios (SDG Indicator 11.2.1).
+* **FR-3 (Barrier-Free Filtering):** Users and planners shall be able to filter transit stations by wheelchair accessibility (`has_elevator`, `has_ramp`) and calculate inclusive accessibility scores.
+* **FR-4 (Multi-Modal Transfer Analysis):** The system shall identify bus stops located within `250 m` of urban rail stations to evaluate intermodal feeder integration.
+* **FR-5 (Transit Desert Ranking):** The system shall compute a *Transit Accessibility Index* per neighborhood to rank underserved regions.
+
+### 7.2. Non-Functional & Spatial Database Requirements
+* **NFR-1 (Spatial Indexing):** All geometry columns shall utilize GiST (`Generalized Search Tree`) spatial indexes to ensure sub-second query execution.
+* **NFR-2 (Topological & Referential Integrity):** Primary/foreign key constraints and `ST_IsValid` geometry checks shall prevent orphan records or invalid polygons.
+* **NFR-3 (Data Volume Compliance):** Each core relational table shall store at least `200` records combining real-life datasets (OSM, CORINE) and realistic synthetic records.
+
+---
+
+## 8. Entity–Relationship (ER) Diagram
+
+The database schema consists of **six core entities** (`NEIGHBORHOOD`, `LAND_USE_ZONE`, `TRANSIT_STATION`, `TRANSIT_LINE`, `LINE_STOP`, and `ACCESSIBILITY_REPORT`) designed to support multi-modal spatial queries.
+
+```mermaid
+erDiagram
+    NEIGHBORHOOD ||--o{ LAND_USE_ZONE : "contains"
+    NEIGHBORHOOD ||--o{ TRANSIT_STATION : "hosts"
+    NEIGHBORHOOD ||--o{ ACCESSIBILITY_REPORT : "evaluated_in"
+    TRANSIT_STATION ||--o{ LINE_STOP : "served_by"
+    TRANSIT_LINE ||--o{ LINE_STOP : "includes"
+
+    NEIGHBORHOOD {
+        int neighborhood_id PK
+        string name
+        int total_population
+        float vulnerable_pop_ratio
+        float area_sqkm
+        geometry geom "Polygon (EPSG:5254)"
+    }
+
+    LAND_USE_ZONE {
+        int zone_id PK
+        int neighborhood_id FK
+        string corine_code
+        string land_use_class
+        float residential_density
+        geometry geom "Polygon (EPSG:5254)"
+    }
+
+    TRANSIT_STATION {
+        int station_id PK
+        int neighborhood_id FK
+        string station_name
+        string mode_type "Metro, Tram, CommuterRail, Bus"
+        int buffer_radius_m "1000 or 500"
+        boolean has_elevator
+        boolean has_ramp
+        geometry geom "Point (EPSG:5254)"
+    }
+
+    TRANSIT_LINE {
+        int line_id PK
+        string line_code
+        string line_name
+        string operator_name
+        int headway_minutes
+    }
+
+    LINE_STOP {
+        int line_stop_id PK
+        int line_id FK
+        int station_id FK
+        int stop_sequence
+        float dist_from_start_m
+    }
+
+    ACCESSIBILITY_REPORT {
+        int report_id PK
+        int neighborhood_id FK
+        date assessment_date
+        float sdg_11_2_1_coverage_pct
+        float accessibility_index
+        string desert_status "Critical, Moderate, Optimal"
+    }
+
 ## Project Schedule & Milestones
 - [x] **Week 1 (8 Dec 2026):** GitHub repository setup, UN SDG linkage, Literature review, Legal/Ethical analysis, Mini-world & Requirements – I.
 - [ ] **Week 2 (15 Dec 2026):** Requirements – II, Actors/Stakeholders, ER Diagram (5+ entities), and 3 UML Diagrams (Class, Use-Case, Sequence).
