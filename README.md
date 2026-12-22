@@ -94,6 +94,9 @@ The proposed geospatial database and decision-support system serves four primary
 
 ---
 
+
+[x] **Week 3 (22 Dec 2026):** PostgreSQL/PostGIS database realization (200+ rows/table) and 5+ spatial SQL queries.
+
 ## 8. Entity–Relationship (ER) Diagram
 
 The database schema consists of **six core entities** (`NEIGHBORHOOD`, `LAND_USE_ZONE`, `TRANSIT_STATION`, `TRANSIT_LINE`, `LINE_STOP`, and `ACCESSIBILITY_REPORT`) designed to support multi-modal spatial queries.
@@ -164,4 +167,4 @@ erDiagram
 
 
 
-[x] **Week 3 (22 Dec 2026):** PostgreSQL/PostGIS database realization (200+ rows/table) and 5+ spatial SQL queries.
+
