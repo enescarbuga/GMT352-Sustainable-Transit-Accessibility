@@ -159,3 +159,7 @@ erDiagram
         float accessibility_index
         string desert_status
     }
+
+
+
+- [x] **Week 3 (22 Dec 2026):** PostgreSQL/PostGIS database realization (200+ rows/table) and 5+ spatial SQL queries.
